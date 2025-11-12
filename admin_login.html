@@ -1,27 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login</title>
-    <link rel="stylesheet" href="admin_login.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="admin_login.css" />
 </head>
 <body>
-    <div class="container">
-        <h1 class="f1">Admin Login</h1> 
-        <form action="">
-            
-            <label for="email" name="Email" style="padding-left: 15%;">Email</label> <br>
-            <div class="f1">
-            <input type="text" name="Email"  class="f2" required /> <br> <br>
-</div>
-            <label for="Password" name="password" style="padding-left: 15%;">Password</label> <br>
-            <div class="f1">
-            <input type="password" name="password"  class="f2" required />  <br> <br>
+  <!-- 🌟 Greeting outside the form -->
+  <div class="greeting-container">
+    <h2 id="greeting" class="greeting-text"></h2>
+  </div>
 
-            <button>Login Here</button>
-</div>
-        </form>
-    </div>
+  <div class="container">
+    <h1 class="f1">Admin Login</h1>
+    <form id="loginForm">
+      <label for="email" style="padding-left: 15%;">Email</label><br>
+      <div class="f1">
+        <input type="text" id="email" class="f2" required /><br><br>
+      </div>
+
+      <label for="password" style="padding-left: 15%;">Password</label><br>
+      <div class="f1">
+        <input type="password" id="password" class="f2" required /><br><br>
+        <button type="submit">Login Here</button>
+      </div>
+    </form>
+    <p id="error" style="color:red; text-align:center; margin-top:10px;"></p>
+  </div>
+
+  <script>
+    // ✅ Greeting logic
+    document.addEventListener("DOMContentLoaded", function () {
+      const greetingDiv = document.getElementById("greeting");
+      const now = new Date();
+      const hour = now.getHours();
+      let greeting = "";
+
+      if (hour >= 5 && hour < 12) {
+        greeting = "🌞 Good Morning, Shivam!";
+      } else if (hour >= 12 && hour < 17) {
+        greeting = "☀️ Good Afternoon, Shivam!";
+      } else if (hour >= 17 && hour < 21) {
+        greeting = "🌇 Good Evening, Shivam!";
+      } else {
+        greeting = "🌙 Good Night, Shivam!";
+      }
+
+      greetingDiv.textContent = greeting;
+    });
+
+    // ✅ Login token check
+    const token = localStorage.getItem("adminToken");
+    const expiry = localStorage.getItem("tokenExpiry");
+    const now = Date.now();
+
+    if (token && expiry && now < parseInt(expiry)) {
+      window.location.href = "index.html";
+    } else {
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("tokenExpiry");
+    }
+
+    // ✅ Login form
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      const ADMIN_EMAIL = "admin@gmail.com";
+      const ADMIN_PASSWORD = "admin123";
+
+      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+        const token = Math.random().toString(36).substring(2);
+        const expiryTime = Date.now() + 1800000; // 30 min
+        localStorage.setItem("adminToken", token);
+        localStorage.setItem("tokenExpiry", expiryTime);
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid Email or Password!";
+      }
+    });
+  </script>
 </body>
 </html>

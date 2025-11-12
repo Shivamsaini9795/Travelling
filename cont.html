@@ -1,122 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!----======== CSS ======== -->
-    <link rel="stylesheet" href="style.css">
-     
-    <!----===== Iconscout CSS ===== -->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+  <title>Admin Dashboard - Contact Details</title>
 
-    <title>Admin Dashboard Panel</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 15px;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background-color: #0ed3a2;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+      transition: 0.3s;
+    }
+  </style>
 </head>
+
 <body>
-    <nav>
-        <div class="logo-name">
-            <div class="logo-image">
-               <img src="logo.jpg" alt="logo">
-            </div>
+  <nav>
+    <div class="logo-name">
+      <div class="logo-image">
+        <img src="logo.jpg" alt="logo">
+      </div>
+      <span class="logo_name">Shivam Admin</span>
+    </div>
 
-            <span class="logo_name">Zimzam</span>
+    <div class="menu-items">
+      <ul class="nav-links">
+        <li><a href="index.html">
+          <i class="uil uil-estate"></i>
+          <span class="link-name">Dashboard</span>
+        </a></li>
+        <li><a href="booking.html">
+          <i class="uil uil-calendar-alt"></i>
+          <span class="link-name">Booking Details</span>
+        </a></li>
+        <li><a href="cont.html" class="active">
+          <i class="uil uil-comments"></i>
+          <span class="link-name">Contact Messages</span>
+        </a></li>
+        <li><a href="log.html">
+          <i class="uil uil-users-alt"></i>
+          <span class="link-name">Users</span>
+        </a></li>
+      </ul>
+      
+      <ul class="logout-mode">
+        <li>
+          <a href="#" onclick="logout()">
+            <i class="uil uil-signout"></i>
+            <span class="link-name">Logout</span>
+          </a>
+        </li>
+
+        <li class="mode">
+          <a href="#">
+            <i class="uil uil-moon"></i>
+            <span class="link-name">Dark Mode</span>
+          </a>
+          <div class="mode-toggle">
+            <span class="switch"></span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="dashboard">
+    <div class="top">
+      <i class="uil uil-bars sidebar-toggle"></i>
+
+      <div class="search-box">
+        <i class="uil uil-search"></i>
+        <input type="text" id="searchInput" placeholder="Search contacts...">
+      </div>
+      
+      <img src="profile.jpg" alt="profile">
+    </div>
+
+    <div class="dash-content">
+      <div class="activity">
+        <div class="title">
+          <i class="uil uil-envelope"></i>
+          <span class="text">Contact Details</span>
         </div>
 
-        <div class="menu-items">
-            <ul class="nav-links">
-                <li><a href="index.html">
-                    <i class="uil uil-estate"></i>
-                    <span class="link-name">Dahsboard</span>
-                </a></li>
-                <li><a href="cont.html">
-                    <i class="uil uil-files-landscapes"></i>
-                    <span class="link-name">Contact Details</span>
-                </a></li>
-                <li><a href="reg.html">
-                    <i class="uil uil-chart"></i>
-                    <span class="link-name">Register Details</span>
-                </a></li>
-                <li><a href="log.html">
-                    <i class="uil uil-thumbs-up"></i>
-                    <span class="link-name">Login Details</span>
-                </a></li>
-               
-            </ul>
-            
-            <ul class="logout-mode">
-                <li><a href="#">
-                    <i class="uil uil-signout"></i>
-                    <span class="link-name">Logout</span>
-                </a></li>
-
-                <li class="mode">
-                    <a href="#">
-                        <i class="uil uil-moon"></i>
-                    <span class="link-name">Dark Mode</span>
-                </a>
-
-                <div class="mode-toggle">
-                  <span class="switch"></span>
-                </div>
-            </li>
-            </ul>
+        <div class="activity-data" id="contactContainer">
+          <p>Loading contacts...</p>
         </div>
-    </nav>
+      </div>
+    </div>
+  </section>
 
-    <section class="dashboard">
-        <div class="top">
-            <i class="uil uil-bars sidebar-toggle"></i>
+  <!-- ✅ Auth protection -->
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    checkAuth(); // ✅ Protect page from direct access
+  </script>
 
-            <div class="search-box">
-                <i class="uil uil-search"></i>
-                <input type="text" placeholder="Search here...">
-            </div>
-            
-            <img src="profile.jpg" alt="profile">
-        </div>
+  <script>
+    const CONTACT_API_URL = "https://flower-yzko.onrender.com/api/admin/contacts";
 
-        <div class="dash-content">
-           
-            <div class="activity">
-                <div class="title">
-                    <i class="uil uil-clock-three"></i>
-                    <span class="text">Contact Details</span>
-                </div>
+    async function loadContacts() {
+      try {
+        const res = await fetch(CONTACT_API_URL);
+        if (!res.ok) throw new Error("Failed to fetch contacts");
+        const contacts = await res.json();
 
-                <div class="activity-data">
-                    <div class="data joined">
-                        <span class="data-title">ID</span>
-                        <span class="data-list">00</span>
-                    </div>
-                    <div class="data names">
-                        <span class="data-title">Name</span>
-                        <span class="data-list">Zimzam</span>
-                        
-                    </div>
-                    <div class="data email">
-                        <span class="data-title">Email</span>
-                        <span class="data-list">abcd@gmail.com</span>
-                        
-                       
-                    </div>
-                    <div class="data joined">
-                        <span class="data-title">Mobile</span>
-                        <span class="data-list">0000000000</span>
-                      
-                       
-                    </div>
-                    <div class="data type">
-                        <span class="data-title">Message</span>
-                        <span class="data-list">Zimzam</span>
-                        
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
-    </section>
+        const container = document.getElementById("contactContainer");
+        container.innerHTML = "";
 
-    <script src="script.js"></script>
+        if (!contacts.length) {
+          container.innerHTML = `<p>No contacts found.</p>`;
+          return;
+        }
+
+        contacts.sort((a, b) => a.id - b.id); // ID ascending
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        contacts.forEach(c => {
+          html += `
+            <tr>
+              <td>${c.id}</td>
+              <td>${c.name || "-"}</td>
+              <td>${c.email || "-"}</td>
+              <td>${c.phone || "-"}</td>
+              <td>${c.message || "-"}</td>
+              <td>${
+                c.createdAt 
+                  ? new Date(c.createdAt).toLocaleString('en-IN', { 
+                      day: '2-digit',
+                      month: '2-digit',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      second: '2-digit',
+                      hour12: true
+                    }) 
+                  : "-"
+              }</td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById("contactContainer").innerHTML =
+          `<p style="color:red;">Error loading contacts.</p>`;
+      }
+    }
+
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const searchText = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll("#contactContainer tbody tr");
+      rows.forEach(row => {
+        const name = row.children[1]?.textContent.toLowerCase();
+        row.style.display = name.includes(searchText) ? "" : "none";
+      });
+    });
+
+    // Auto load contacts safely
+    window.addEventListener("DOMContentLoaded", loadContacts);
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem("adminToken");
+      window.location.href = "admin_login.html";
+    }
+  </script>
+
 </body>
 </html>

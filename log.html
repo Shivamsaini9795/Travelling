@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
      
     <!----===== Iconscout CSS ===== -->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
     <title>Admin Dashboard Panel</title>
 </head>
@@ -20,7 +20,7 @@
                <img src="logo.jpg" alt="logo">
             </div>
 
-            <span class="logo_name">Zimzam</span>
+            <span class="logo_name">Shivam</span>
         </div>
 
         <div class="menu-items">
@@ -33,7 +33,7 @@
                     <i class="uil uil-files-landscapes"></i>
                     <span class="link-name">Contact Details</span>
                 </a></li>
-                <li><a href="reg.html">
+                <li><a href="booking.html">
                     <i class="uil uil-chart"></i>
                     <span class="link-name">Register Details</span>
                 </a></li>
@@ -45,7 +45,7 @@
             </ul>
             
             <ul class="logout-mode">
-                <li><a href="#">
+                <li><a href="#" onclick="logout()">
                     <i class="uil uil-signout"></i>
                     <span class="link-name">Logout</span>
                 </a></li>
@@ -108,5 +108,10 @@
     </section>
 
     <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+  checkAuth(); // ✅ Protect page from direct access
+</script>
+    
 </body>
 </html>

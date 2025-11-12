@@ -11,7 +11,7 @@
 
 :root{
     /* ===== Colors ===== */
-    --primary-color: #0E4BF1;
+    --primary-color: #ffffff;
     --panel-color: #0ed3a2;
     --body-color:white;
     --text-color: #000;
@@ -30,11 +30,11 @@
 }
 
 body{
-    min-height: 100vh;
+    min-height: auto;
     background-color: var(--primary-color);
 }
 body.dark{
-    --primary-color: #3A3B3C;
+    --primary-color: rgb(43, 24, 24);
     --panel-color: #242526;
     --text-color: #e6e2e2;
      --body-color:rgb(43, 24, 24);
@@ -94,6 +94,7 @@ nav .logo-image{
 nav .logo-image img{
     width: 40px;
     height: 40px;
+    margin-top: 13px;
     object-fit: cover;
     border-radius: 50%;
 }
@@ -122,7 +123,7 @@ nav .menu-items{
 .menu-items li a{
     display: flex;
     align-items: center;
-    height: 50px;
+    height: 90px;
     text-decoration: none;
     position: relative;
 }
@@ -151,9 +152,19 @@ body.dark li a:hover:before{
 .menu-items li a .link-name{
     font-size: 18px;
     font-weight: 400;
+    margin-left: 0px;
     color: var(--black-light-color);    
     transition: var(--tran-05);
 }
+
+.menu-items .link-name{
+    font-size: 18px;
+    font-weight: 400;
+    margin-left: 5px;
+    color: var(--black-light-color);    
+    transition: var(--tran-05);
+}
+
 nav.close li a .link-name{
     opacity: 0;
     pointer-events: none;
@@ -170,6 +181,42 @@ body.dark .nav-links li a:hover .link-name{
     padding-top: 10px;
     border-top: 1px solid var(--border-color);
 }
+
+/* Logout button styling */
+.logout-mode li a {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    text-decoration: none;
+    position: relative;
+    color: var(--black-light-color);
+    font-size: 18px;
+    font-weight: 400;
+    padding-left: 0px;
+    transition: var(--tran-05);
+}
+
+.logout-mode li a i {
+    font-size: 24px;
+    min-width: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black-light-color);
+}
+
+.logout-mode li a:hover i,
+.logout-mode li a:hover span {
+    color: var(--primary-color);
+}
+
+/* Adjust logout spacing */
+.logout-mode li {
+    margin-bottom: 10px;
+}
+
+
 .menu-items .mode{
     display: flex;
     align-items: center;
@@ -212,12 +259,10 @@ body.dark .switch:before{
 .dashboard{
     position: relative;
     left: 250px;
-    background-color:#bead0c;
-    min-height: 100vh;
+    height: 100%;
+    min-height: 190%;
     width: calc(100% - 250px);
     padding: 20px 0px  0px ;
-   
-    
     transition: var(--tran-05);
 }
 nav.close ~ .dashboard{
@@ -282,10 +327,8 @@ nav.close ~ .dashboard .top{
 }
 .dashboard .dash-content{
     padding-top: 50px;
-    
-    height: 100vh;
+    height: auto;
     background-color: var(--body-color);
-    
 }
 .dash-content .title{
     display: flex;
@@ -298,7 +341,7 @@ nav.close ~ .dashboard .top{
     width: 35px;
     background-color: var(--primary-color);
     border-radius: 6px;
-    color: var(--title-icon-color);
+    color:black;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -310,6 +353,7 @@ nav.close ~ .dashboard .top{
     color: var(--text-color);
     margin-left: 10px;
 }
+
 .dash-content .boxes{
     display: flex;
     align-items: center;
@@ -376,99 +420,203 @@ nav.close ~ .dashboard .top{
     white-space: nowrap;
     color: var(--text-color);
 }
+/* ===== Contact Table Fixed (Dark Mode Support) ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+  background-color: var(--body-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  transition: var(--tran-05);
+}
 
+th, td {
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--panel-color);
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* 🌙 Dark Mode Table Fix */
+body.dark table {
+  background-color: var(--panel-color);
+}
+body.dark th {
+  background-color: rgb(43, 24, 24);
+  color: #fff;
+}
+body.dark td {
+  color: #ddd;
+}
+body.dark tr:nth-child(even) {
+  background-color: rgb(43, 24, 24);
+}
+body.dark tr:hover {
+  background-color: #3a3a3a;
+}
+
+.edit-btn, .delete-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.edit-btn:hover {
+  color: green;
+}
+.delete-btn:hover {
+  color: red;
+}
+
+/* ===== Responsive ===== */
+
+/* 💻 Laptop & Tablet View */
 @media (max-width: 1000px) {
-    nav{
+    nav {
         width: 73px;
     }
-    nav.close{
+    nav.close {
         width: 250px;
     }
-    nav .logo_name{
+
+    /* Logo name hide/show */
+    nav .logo_name {
         opacity: 0;
         pointer-events: none;
     }
-    nav.close .logo_name{
+    nav.close .logo_name {
         opacity: 1;
         pointer-events: auto;
     }
-    nav li a .link-name{
+
+    /* Link text hide/show */
+    nav li a .link-name {
         opacity: 0;
         pointer-events: none;
     }
-    nav.close li a .link-name{
+    nav.close li a .link-name {
         opacity: 1;
         pointer-events: auto;
     }
-    nav ~ .dashboard{
+
+    /* Dashboard & Topbar resize */
+    nav ~ .dashboard {
         left: 73px;
         width: calc(100% - 73px);
     }
-    nav.close ~ .dashboard{
+    nav.close ~ .dashboard {
         left: 250px;
         width: calc(100% - 250px);
     }
-    nav ~ .dashboard .top{
+
+    nav ~ .dashboard .top {
         left: 73px;
         width: calc(100% - 73px);
     }
-    nav.close ~ .dashboard .top{
+    nav.close ~ .dashboard .top {
         left: 250px;
         width: calc(100% - 250px);
     }
-    .activity .activity-data{
-        overflow-X: scroll;
+
+    /* Scroll on table in small screens */
+    .activity .activity-data {
+        overflow-x: auto;
     }
 }
 
+/* 📱 Tablet / Large Phone */
 @media (max-width: 780px) {
-    .dash-content .boxes .box{
+    .dash-content .boxes .box {
         width: calc(100% / 2 - 15px);
         margin-top: 15px;
     }
+
+    /* Dashboard top fix */
+    .dashboard .top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
 }
+
+/* 📱 Small Phone */
 @media (max-width: 560px) {
-    .dash-content .boxes .box{
-        width: 100% ;
+    .dash-content .boxes .box {
+        width: 100%;
+    }
+
+    /* Search box & table scroll fix */
+    .dashboard .top .search-box {
+        width: 100%;
+        margin: 10px 0;
+    }
+    .activity .activity-data {
+        display: block;
+        overflow-x: auto;
     }
 }
-@media (max-width: 400px) {
-    nav{
-        width: 0px;
+
+/* 📱 Very Small Screens (below 420px) */
+@media (max-width: 420px) {
+    nav {
+        position: fixed;
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
     }
-    nav.close{
+    nav.close {
         width: 73px;
     }
-    nav .logo_name{
+
+    /* Hide all names on small screen */
+    nav .logo_name,
+    nav li a .link-name,
+    nav.close .logo_name,
+    nav.close li a .link-name {
         opacity: 0;
         pointer-events: none;
     }
-    nav.close .logo_name{
-        opacity: 0;
-        pointer-events: none;
-    }
-    nav li a .link-name{
-        opacity: 0;
-        pointer-events: none;
-    }
-    nav.close li a .link-name{
-        opacity: 0;
-        pointer-events: none;
-    }
-    nav ~ .dashboard{
+
+    /* Dashboard full width */
+    nav ~ .dashboard {
         left: 0;
         width: 100%;
     }
-    nav.close ~ .dashboard{
+    nav.close ~ .dashboard {
         left: 73px;
         width: calc(100% - 73px);
     }
-    nav ~ .dashboard .top{
+
+    /* Topbar full width */
+    nav ~ .dashboard .top,
+    nav.close ~ .dashboard .top {
         left: 0;
         width: 100%;
     }
-    nav.close ~ .dashboard .top{
-        left: 0;
+
+    /* Boxes and tables adjust */
+    .dash-content .boxes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .dash-content .boxes .box {
         width: 100%;
+        margin-bottom: 15px;
     }
 }
+
