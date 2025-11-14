@@ -1,46 +1,36 @@
+/* 🌸 Full Background */
 body {
-  background-image: url('https://cdn.pixabay.com/photo/2018/02/23/12/38/flower-3175428_1280.jpg');
-  overflow: hidden;
+  background-image: url("https://cdn.pixabay.com/photo/2018/02/23/12/38/flower-3175428_1280.jpg");
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   margin: 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 20px;
   min-height: 100vh;
-}
-
-.container {
-  border-style: solid;
-  width: 20rem;
-  height: 22rem;
-  padding-left: 0%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
-  text-align: left;
-  background-color: #ffffff;
-  border-radius: 1rem;
-  position: relative;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-/* ✨ Typewriter-style animated greeting */
+/* 🌟 Greeting Text */
 .greeting-text {
-  text-align: center;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 600;
   color: #ff3d7f;
-  margin-top: 0px;
-  margin-bottom: 410px;
-  margin-left: 10%;
+  margin-bottom: 20px;
+  text-align: center;
   letter-spacing: 1px;
   overflow: hidden;
   white-space: nowrap;
   border-right: 3px solid #ff3d7f;
   width: 0;
-  animation: typing 2.5s steps(30, end) forwards, blink 0.8s step-end infinite;
+  animation: typing 2.5s steps(30, end) forwards, blink 0.7s step-end infinite;
+  max-width: 100%;
 }
 
+/* Typewriter Animation */
 @keyframes typing {
   from { width: 0; }
   to { width: 100%; }
@@ -50,76 +40,279 @@ body {
   50% { border-color: transparent; }
 }
 
-
-.f1 {
+/* 🟩 Login Box */
+.container {
+  width: 350px;
+  max-width: 90%;
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
   text-align: center;
-  align-items: center;
+  border: 3px solid black;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Centered Inputs */
+.f1 {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
 }
 
 .f2 {
+  width: 85%;
+  padding: 14px;
   border-radius: 8px;
-  width: 65%;
-  padding: 10px;
-  border: 0px;
-  border-style: none;
-  outline: 0px;
-  background-color: #f2f2f2;
+  border: 2px solid #ddd;
+  background-color: #f8f8f8;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
-input {
-  align-items: center;
+.f2:focus {
+  outline: none;
+  border-color: #ff3d7f;
+  background-color: #fff;
 }
 
+/* Button */
 button {
-  width: 72%;
-  padding: 10px;
+  width: 85%;
+  padding: 14px;
+  margin-top: 10px;
   border-radius: 8px;
-  border-style: none;
+  border: none;
   background-color: #e0e0e0;
   cursor: pointer;
-  transition: 0.3s;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 button:hover {
-  background-color: red;
+  background-color: #ff3d7f;
   color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 61, 127, 0.4);
 }
 
-/* ✅ Responsive Design (no change to input styles) */
+button:active {
+  transform: translateY(0);
+}
+
+/* 📱 Extra Large Screens (>1440px) */
+@media (min-width: 1441px) {
+  .container {
+    width: 400px;
+    padding: 35px 30px;
+  }
+
+  .greeting-text {
+    font-size: 32px;
+  }
+
+  .f2, button {
+    font-size: 18px;
+    padding: 16px;
+  }
+}
+
+/* 💻 Large Desktop (1200px - 1440px) */
+@media (max-width: 1440px) {
+  .container {
+    width: 380px;
+  }
+
+  .greeting-text {
+    font-size: 28px;
+  }
+}
+
+/* 💻 Desktop (1024px - 1200px) */
+@media (max-width: 1200px) {
+  .container {
+    width: 360px;
+    padding: 28px 22px;
+  }
+
+  .greeting-text {
+    font-size: 26px;
+  }
+
+  .f2, button {
+    padding: 13px;
+  }
+}
+
+/* 📱 Tablet Landscape (900px - 1024px) */
 @media (max-width: 1024px) {
+  body {
+    padding: 15px;
+  }
+
   .container {
-    margin-left: 10%;
-    width: 22rem;
-    height: auto;
+    width: 30%;
+    max-width: 500px;
+    padding: 25px 20px;
+    /* margin-top: 42%; */
+  }
+
+  .greeting-text {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .f2, button {
+    width: 88%;
   }
 }
 
+/* 📱 Tablet Portrait (768px - 900px) */
+@media (max-width: 900px) {
+  .container {
+    width: 70%;
+    max-width: 450px;
+  }
+
+  .greeting-text {
+    font-size: 22px;
+  }
+
+  .f2 {
+    width: 90%;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  button {
+    width: 90%;
+    padding: 12px;
+  }
+}
+
+/* 📱 Mobile Landscape (600px - 768px) */
 @media (max-width: 768px) {
+  body {
+    padding: 10px;
+    justify-content: center;
+  }
+
   .container {
-    margin: 0;
-    width: 80%;
-    height: auto;
+    width: 85%;
+    max-width: 400px;
+    padding: 22px 18px;
+  }
+
+  .greeting-text {
+    font-size: 20px;
+    margin-bottom: 15px;
+    white-space: normal;
+    animation: none;
+    width: auto;
+    border-right: none;
+  }
+
+  .f1 {
+    gap: 12px;
+  }
+
+  .f2 {
+    width: 92%;
+    padding: 11px;
+    font-size: 15px;
   }
 
   button {
-    width: 80%;
+    width: 92%;
+    padding: 11px;
+    font-size: 15px;
   }
 }
 
-@media (max-width: 480px) {
+/* 📱 Mobile Portrait (480px - 600px) */
+@media (max-width: 600px) {
   .container {
     width: 90%;
-    height: auto;
-    margin: 0;
-    padding: 10px;
-  }
-
-  button {
-    width: 90%;
+    padding: 20px 15px;
   }
 
   .greeting-text {
     font-size: 18px;
+  }
+
+  .f2, button {
+    width: 94%;
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* 📱 Small Mobile (360px - 480px) */
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    width: 65%;
+    padding: 18px 12px;
+    border-width: 2px;
+
+  }
+
+  .greeting-text {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .f1 {
+    gap: 10px;
+  }
+
+  .f2 {
+    width: 96%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  button {
+    width: 96%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+}
+
+/* 📱 Extra Small Mobile (<360px) */
+@media (max-width: 360px) {
+  body {
+    padding: 5px;
+  }
+
+  .container {
+    width: 98%;
+    padding: 15px 10px;
+  }
+
+  .greeting-text {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .f1 {
+    gap: 8px;
+  }
+
+  .f2, button {
+    width: 98%;
+    padding: 9px;
+    font-size: 13px;
   }
 }
