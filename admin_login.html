@@ -1,86 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Login</title>
-  <link rel="stylesheet" href="admin_login.css" />
+  <link rel="stylesheet" href="admin_login.css">
 </head>
+
 <body>
-  <!-- 🌟 Greeting outside the form -->
+
   <div class="greeting-container">
     <h2 id="greeting" class="greeting-text"></h2>
   </div>
 
   <div class="container">
+
     <h1 class="f1">Admin Login</h1>
+
     <form id="loginForm">
-      <label for="email" >Email</label><br>
+
+      <label>Email</label>
       <div class="f1">
-        <input type="text" id="email" class="f2" required /><br>
+        <input type="email" id="email" class="f2" required>
       </div>
 
-      <label for="password" >Password</label><br>
+      <label>Password</label>
       <div class="f1">
-        <input type="password" id="password" class="f2" required />
+        <input type="password" id="password" class="f2" required>
         <button type="submit">Login Here</button>
+
+        <button type="button" onclick="sendOtp()">Forgot Password</button>
       </div>
+
     </form>
-    <p id="error" style="color:red; text-align:center; margin-top:10px;"></p>
+
+    <p id="error" style="color:red;text-align:center;margin-top:10px;"></p>
+
+    <!-- OTP Reset Section -->
+    <div id="otpSection" style="display:none">
+
+      <input type="text" id="otp" class="f2" placeholder="Enter OTP">
+
+      <input type="password" id="newPassword" class="f2" placeholder="New Password">
+
+      <button onclick="resetPassword()">Reset Password</button>
+
+    </div>
+
   </div>
 
   <script>
-    // ✅ Greeting logic
+
+    //////////////////////////////
+    // Greeting Message
+    //////////////////////////////
+
     document.addEventListener("DOMContentLoaded", function () {
+
       const greetingDiv = document.getElementById("greeting");
-      const now = new Date();
-      const hour = now.getHours();
+      const hour = new Date().getHours();
+
       let greeting = "";
 
       if (hour >= 5 && hour < 12) {
         greeting = "🌞 Good Morning, Shivam!";
-      } else if (hour >= 12 && hour < 17) {
+      }
+      else if (hour < 17) {
         greeting = "☀️ Good Afternoon, Shivam!";
-      } else if (hour >= 17 && hour < 21) {
+      }
+      else if (hour < 21) {
         greeting = "🌇 Good Evening, Shivam!";
-      } else {
+      }
+      else {
         greeting = "🌙 Good Night, Shivam!";
       }
 
       greetingDiv.textContent = greeting;
+
     });
 
-    // ✅ Login token check
+    //////////////////////////////
+    // Auto Login Check
+    //////////////////////////////
+
     const token = localStorage.getItem("adminToken");
     const expiry = localStorage.getItem("tokenExpiry");
-    const now = Date.now();
 
-    if (token && expiry && now < parseInt(expiry)) {
+    if (token && expiry && Date.now() < parseInt(expiry)) {
       window.location.href = "index.html";
-    } else {
-      localStorage.removeItem("adminToken");
-      localStorage.removeItem("tokenExpiry");
     }
 
-    // ✅ Login form
+    //////////////////////////////
+    // Login API
+    //////////////////////////////
+
     document.getElementById("loginForm").addEventListener("submit", function (e) {
+
       e.preventDefault();
+
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value.trim();
 
-      const ADMIN_EMAIL = "admin@gmail.com";
-      const ADMIN_PASSWORD = "admin123";
+      fetch("http://localhost:8080/api/admin/login", {
 
-      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-        const token = Math.random().toString(36).substring(2);
-        const expiryTime = Date.now() + 1800000; // 30 min
-        localStorage.setItem("adminToken", token);
-        localStorage.setItem("tokenExpiry", expiryTime);
-        window.location.href = "index.html";
-      } else {
-        document.getElementById("error").textContent = "Invalid Email or Password!";
-      }
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email: email,
+          password: password
+        })
+
+      })
+
+        .then(res => res.text())
+
+        .then(data => {
+
+          if (data === "Login Successful") {
+
+            const token = Math.random().toString(36).substring(2);
+            const expiryTime = Date.now() + 1800000; // 30 minutes
+
+            localStorage.setItem("adminToken", token);
+            localStorage.setItem("tokenExpiry", expiryTime);
+
+            window.location.href = "index.html";
+
+          }
+          else {
+
+            document.getElementById("error").innerText = data;
+
+          }
+
+        });
+
     });
+
+    //////////////////////////////
+    // Send OTP
+    //////////////////////////////
+
+    function sendOtp() {
+
+      const email = document.getElementById("email").value.trim();
+
+      if (!email) {
+        alert("Please enter your email first");
+        return;
+      }
+
+      fetch("http://localhost:8080/api/admin/send-otp", {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email: email
+        })
+
+      })
+
+        .then(res => res.text())
+
+        .then(data => {
+
+          alert(data);
+
+          document.getElementById("otpSection").style.display = "block";
+
+        });
+
+    }
+
+    //////////////////////////////
+    // Reset Password
+    //////////////////////////////
+
+    function resetPassword() {
+
+      const email = document.getElementById("email").value.trim();
+      const otp = document.getElementById("otp").value.trim();
+      const newPassword = document.getElementById("newPassword").value.trim();
+
+      if (!otp || !newPassword) {
+        alert("Please enter OTP and new password");
+        return;
+      }
+
+      fetch("http://localhost:8080/api/admin/verify-otp", {
+
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email: email,
+          otp: otp,
+          newPassword: newPassword
+        })
+
+      })
+
+        .then(res => res.text())
+
+        .then(data => {
+
+          alert(data);
+
+          if (data === "Password reset successful") {
+
+            document.getElementById("otpSection").style.display = "none";
+
+            document.getElementById("otp").value = "";
+            document.getElementById("newPassword").value = "";
+
+            alert("Password updated. Please login with new password.");
+
+          }
+
+        });
+
+    }
+
   </script>
+
 </body>
+
 </html>
