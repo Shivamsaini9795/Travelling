@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -21,23 +22,29 @@
     <form id="loginForm">
 
       <label>Email</label>
+
       <div class="f1">
         <input type="email" id="email" class="f2" required>
       </div>
 
       <label>Password</label>
+
       <div class="f1">
+
         <input type="password" id="password" class="f2" required>
+
         <button type="submit">Login Here</button>
 
         <button type="button" onclick="sendOtp()">Forgot Password</button>
+
       </div>
 
     </form>
 
     <p id="error" style="color:red;text-align:center;margin-top:10px;"></p>
 
-    <!-- OTP Reset Section -->
+    <!-- OTP RESET SECTION -->
+
     <div id="otpSection" style="display:none">
 
       <input type="text" id="otp" class="f2" placeholder="Enter OTP">
@@ -52,37 +59,39 @@
 
   <script>
 
-    //////////////////////////////
-    // Greeting Message
-    //////////////////////////////
+    /////////////////////////////
+    // BACKEND URL
+    /////////////////////////////
+
+    const API_URL = "https://flower-yzko.onrender.com/api/admin";
+
+    /////////////////////////////
+    // GREETING
+    /////////////////////////////
 
     document.addEventListener("DOMContentLoaded", function () {
 
-      const greetingDiv = document.getElementById("greeting");
+      const greeting = document.getElementById("greeting");
       const hour = new Date().getHours();
 
-      let greeting = "";
-
-      if (hour >= 5 && hour < 12) {
-        greeting = "🌞 Good Morning, Shivam!";
+      if (hour < 12) {
+        greeting.textContent = "🌞 Good Morning, Shivam!";
       }
       else if (hour < 17) {
-        greeting = "☀️ Good Afternoon, Shivam!";
+        greeting.textContent = "☀️ Good Afternoon, Shivam!";
       }
       else if (hour < 21) {
-        greeting = "🌇 Good Evening, Shivam!";
+        greeting.textContent = "🌇 Good Evening, Shivam!";
       }
       else {
-        greeting = "🌙 Good Night, Shivam!";
+        greeting.textContent = "🌙 Good Night, Shivam!";
       }
-
-      greetingDiv.textContent = greeting;
 
     });
 
-    //////////////////////////////
-    // Auto Login Check
-    //////////////////////////////
+    /////////////////////////////
+    // SESSION CHECK
+    /////////////////////////////
 
     const token = localStorage.getItem("adminToken");
     const expiry = localStorage.getItem("tokenExpiry");
@@ -91,9 +100,9 @@
       window.location.href = "index.html";
     }
 
-    //////////////////////////////
-    // Login API
-    //////////////////////////////
+    /////////////////////////////
+    // LOGIN
+    /////////////////////////////
 
     document.getElementById("loginForm").addEventListener("submit", function (e) {
 
@@ -102,9 +111,10 @@
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value.trim();
 
-      fetch("http://localhost:8080/api/admin/login", {
+      fetch(`${API_URL}/login`, {
 
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
@@ -123,7 +133,7 @@
           if (data === "Login Successful") {
 
             const token = Math.random().toString(36).substring(2);
-            const expiryTime = Date.now() + 1800000; // 30 minutes
+            const expiryTime = Date.now() + 1800000;
 
             localStorage.setItem("adminToken", token);
             localStorage.setItem("tokenExpiry", expiryTime);
@@ -137,26 +147,33 @@
 
           }
 
+        })
+
+        .catch(() => {
+
+          alert("Server error. Please try again.");
+
         });
 
     });
 
-    //////////////////////////////
-    // Send OTP
-    //////////////////////////////
+    /////////////////////////////
+    // SEND OTP
+    /////////////////////////////
 
     function sendOtp() {
 
       const email = document.getElementById("email").value.trim();
 
       if (!email) {
-        alert("Please enter your email first");
+        alert("Enter email first");
         return;
       }
 
-      fetch("http://localhost:8080/api/admin/send-otp", {
+      fetch(`${API_URL}/send-otp`, {
 
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
@@ -172,16 +189,21 @@
         .then(data => {
 
           alert(data);
-
           document.getElementById("otpSection").style.display = "block";
+
+        })
+
+        .catch(() => {
+
+          alert("Server error");
 
         });
 
     }
 
-    //////////////////////////////
-    // Reset Password
-    //////////////////////////////
+    /////////////////////////////
+    // RESET PASSWORD
+    /////////////////////////////
 
     function resetPassword() {
 
@@ -190,13 +212,14 @@
       const newPassword = document.getElementById("newPassword").value.trim();
 
       if (!otp || !newPassword) {
-        alert("Please enter OTP and new password");
+        alert("Enter OTP and new password");
         return;
       }
 
-      fetch("http://localhost:8080/api/admin/verify-otp", {
+      fetch(`${API_URL}/verify-otp`, {
 
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
@@ -222,9 +245,13 @@
             document.getElementById("otp").value = "";
             document.getElementById("newPassword").value = "";
 
-            alert("Password updated. Please login with new password.");
-
           }
+
+        })
+
+        .catch(() => {
+
+          alert("Server error");
 
         });
 
