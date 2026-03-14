@@ -1,6 +1,6 @@
 /* 🌸 Full Background */
 body {
-  background-image: url("https://cdn.pixabay.com/photo/2018/02/23/12/38/flower-3175428_1280.jpg");
+  background-image: url("https://res.cloudinary.com/dokijn7ni/image/upload/v1773483263/phool_pcxoh1.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -96,7 +96,7 @@ button {
 }
 
 button:hover {
-  background-color: #ff3d7f;
+  background-color: #ee2222;
   color: white;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(255, 61, 127, 0.4);
