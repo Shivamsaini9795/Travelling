@@ -198,41 +198,27 @@ button:active {
 
 /* 📱 Mobile Landscape (600px - 768px) */
 @media (max-width: 768px) {
-  body {
-    padding: 10px;
-    justify-content: center;
+
+  body{
+    background: none;
   }
 
-  .container {
-    width: 85%;
-    max-width: 400px;
-    padding: 22px 18px;
+  body::before{
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 120vh;
+    height: 120vw;
+    background-image: url("https://res.cloudinary.com/dokijn7ni/image/upload/v1773483263/phool_pcxoh1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.2);
+    z-index: -1;
   }
 
-  .greeting-text {
-    font-size: 20px;
-    margin-bottom: 15px;
-    white-space: normal;
-    animation: none;
-    width: auto;
-    border-right: none;
-  }
-
-  .f1 {
-    gap: 12px;
-  }
-
-  .f2 {
-    width: 92%;
-    padding: 11px;
-    font-size: 15px;
-  }
-
-  button {
-    width: 92%;
-    padding: 11px;
-    font-size: 15px;
-  }
 }
 
 /* 📱 Mobile Portrait (480px - 600px) */
