@@ -1,249 +1,387 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">
-  <!-- ✅ Fixed Unicons link -->
-  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
-  <title>Admin Dashboard - Booking Details</title>
+<title>Admin Dashboard - Booking Details</title>
 </head>
+
 <body>
-  <nav>
-    <div class="logo-name">
-      <div class="logo-image">
-        <img src="logo.jpg" alt="logo">
-      </div>
-      <span class="logo_name">Shivam Admin</span>
-    </div>
 
-    <div class="menu-items">
-      <ul class="nav-links">
-        <li><a href="index.html">
-          <i class="uil uil-estate"></i>
-          <span class="link-name">Dashboard</span>
-        </a></li>
-        <li><a href="booking.html" class="active">
-          <i class="uil uil-calendar-alt"></i>
-          <span class="link-name">Booking Details</span>
-        </a></li>
-        <li><a href="cont.html">
-          <i class="uil uil-comments"></i>
-          <span class="link-name">Contact Messages</span>
-        </a></li>
-        <li><a href="log.html">
-          <i class="uil uil-users-alt"></i>
-          <span class="link-name">Users</span>
-        </a></li>
-      </ul>
-      
-      <ul class="logout-mode">
-        <li>
-          <a href="#" onclick="logout()">
-            <i class="uil uil-signout"></i>
-            <span class="link-name">Logout</span>
-          </a>
-        </li>
-        <li class="mode">
-          <a href="#">
-            <i class="uil uil-moon"></i>
-            <span class="link-name">Dark Mode</span>
-          </a>
-          <div class="mode-toggle">
-            <span class="switch"></span>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </nav>
+<nav>
 
-  <section class="dashboard">
-    <div class="top">
-      <i class="uil uil-bars sidebar-toggle"></i>
-      <div class="search-box">
-        <i class="uil uil-search"></i>
-        <input type="text" id="searchInput" placeholder="Search bookings...">
-      </div>
-      <img src="profile.jpg" alt="profile">
-    </div>
+<div class="logo-name">
+<div class="logo-image">
+<img src="logo.jpg">
+</div>
+<span class="logo_name">Shivam Admin</span>
+</div>
 
-    <div class="dash-content">
-      <div class="activity">
-        <div class="title">
-          <i class="uil uil-calendar-alt"></i>
-          <span class="text">Booking Details</span>
-        </div>
+<div class="menu-items">
 
-        <div class="activity-data" id="bookingContainer">
-          <p style="color: gray;">Loading bookings...</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<ul class="nav-links">
 
-  <!-- ✅ External JS files -->
-  <script src="script.js"></script>
-  <script src="auth.js"></script>
+<li>
+<a href="index.html">
+<i class="uil uil-estate"></i>
+<span class="link-name">Dashboard</span>
+</a>
+</li>
 
-  <!-- ✅ Booking Page Logic -->
-  <script>
-  checkAuth();
+<li>
+<a href="booking.html" class="active">
+<i class="uil uil-calendar-alt"></i>
+<span class="link-name">Booking Details</span>
+</a>
+</li>
 
-  const API_URL = "https://flower-yzko.onrender.com/api/bookings";
+<li>
+<a href="cont.html">
+<i class="uil uil-comments"></i>
+<span class="link-name">Contact Messages</span>
+</a>
+</li>
 
-  function logout() {
-    localStorage.removeItem("adminToken");
-    alert("You have been logged out!");
-    window.location.href = "admin_login.html";
-  }
+<li>
+<a href="log.html">
+<i class="uil uil-users-alt"></i>
+<span class="link-name">Users</span>
+</a>
+</li>
 
-  // ==========================
-  // ✅ Load Bookings
-  // ==========================
-  async function loadBookings() {
-    try {
-      const res = await fetch(API_URL);
-      const bookings = await res.json();
-      const container = document.getElementById("bookingContainer");
-      container.innerHTML = "";
+</ul>
 
-      if (!bookings || bookings.length === 0) {
-        container.innerHTML = `<p style="color:gray;">No bookings found.</p>`;
-        return;
-      }
+<ul class="logout-mode">
 
-      let tableHTML = `
-        <table class="booking-table">
-          <thead>
-            <tr>
-              <th>S.No</th>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Event Type</th>
-              <th>Date</th>
-              <th>Message</th>
-              <th>Created At (IST)</th>
-              <th>Edit</th>
-              <th>Delete</th>
-            </tr>
-          </thead>
-          <tbody>
-      `;
+<li>
+<a href="#" onclick="logout()">
+<i class="uil uil-signout"></i>
+<span class="link-name">Logout</span>
+</a>
+</li>
 
-      bookings.forEach((b, index) => {
+<li class="mode">
+<a href="#">
+<i class="uil uil-moon"></i>
+<span class="link-name">Dark Mode</span>
+</a>
 
-        // ✅ Proper IST Time Conversion
-        let createdAt = "-";
-        if (b.createdAt) {
-          const dateObj = new Date(b.createdAt);
+<div class="mode-toggle">
+<span class="switch"></span>
+</div>
 
-          if (!isNaN(dateObj)) {
-            createdAt = dateObj.toLocaleString("en-IN", {
-              timeZone: "Asia/Kolkata",
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-              hour12: false,
-            });
-          }
-        }
+</li>
 
-        tableHTML += `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${b.name}</td>
-            <td>${b.phone || "N/A"}</td>
-            <td>${b.eventType || "N/A"}</td>
-            <td>${b.date || "N/A"}</td>
-            <td>${b.message || "-"}</td>
-            <td>${createdAt}</td>
-            <td>
-              <button class="edit-btn" onclick="editBooking('${b._id}')">✏️</button>
-            </td>
-            <td>
-              <button class="delete-btn" onclick="deleteBooking('${b._id}')">🗑️</button>
-            </td>
-          </tr>
-        `;
-      });
+</ul>
 
-      tableHTML += `</tbody></table>`;
-      container.innerHTML = tableHTML;
+</div>
 
-    } catch (error) {
-      console.error("❌ Error loading bookings:", error);
-      document.getElementById("bookingContainer").innerHTML =
-        `<p style="color:red;">Error loading bookings.</p>`;
-    }
-  }
+</nav>
 
-  // ==========================
-  // 🗑 Delete Booking
-  // ==========================
-  async function deleteBooking(id) {
-    if (!confirm("Delete this booking?")) return;
 
-    try {
-      const res = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
-      });
 
-      if (res.ok) {
-        alert("✅ Booking deleted successfully");
-        loadBookings();
-      } else {
-        alert("❌ Failed to delete booking");
-      }
-    } catch (error) {
-      alert("❌ Error deleting booking");
-    }
-  }
+<section class="dashboard">
 
-  // ==========================
-  // ✏️ Edit Booking
-  // ==========================
-  function editBooking(id) {
-    if (!id) return alert("Invalid ID");
+<div class="top">
 
-    fetch(`${API_URL}/${id}`)
-      .then(res => res.json())
-      .then(data => {
-        localStorage.setItem("editBooking", JSON.stringify(data));
-        window.location.href = "Updateform.html";
-      })
-      .catch(() => {
-        alert("Error fetching booking details!");
-      });
-  }
+<i class="uil uil-bars sidebar-toggle"></i>
 
-  // ==========================
-  // 🔍 Search Filter
-  // ==========================
-  const searchInput = document.getElementById("searchInput");
+<div class="search-box">
+<i class="uil uil-search"></i>
+<input type="text" id="searchInput" placeholder="Search bookings...">
+</div>
 
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      const value = e.target.value.toLowerCase();
-      const rows = document.querySelectorAll("tbody tr");
+<img src="profile.jpg">
 
-      rows.forEach((row) => {
-        row.style.display = [...row.children].some((td) =>
-          td.textContent.toLowerCase().includes(value)
-        ) ? "" : "none";
-      });
-    });
-  }
+</div>
 
-  // ==========================
-  // 🚀 Auto Load
-  // ==========================
-  window.onload = loadBookings;
+
+
+<div class="dash-content">
+
+<div class="activity">
+
+<div class="title">
+<i class="uil uil-calendar-alt"></i>
+<span class="text">Booking Details</span>
+</div>
+
+<div class="activity-data" id="bookingContainer">
+<p style="color:gray;">Loading bookings...</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+
+<script>
+
+checkAuth();
+
+const API_URL="https://flower-yzko.onrender.com/api/bookings";
+
+function logout(){
+
+localStorage.removeItem("adminToken");
+alert("Logged out successfully");
+window.location.href="admin_login.html";
+
+}
+
+
+
+// ========================
+// Load Bookings
+// ========================
+
+async function loadBookings(){
+
+try{
+
+const res=await fetch(API_URL);
+const bookings=await res.json();
+
+const container=document.getElementById("bookingContainer");
+
+container.innerHTML="";
+
+if(!bookings || bookings.length===0){
+
+container.innerHTML=`<p style="color:gray;">No bookings found</p>`;
+return;
+
+}
+
+
+
+let tableHTML=`
+
+<table class="booking-table">
+
+<thead>
+
+<tr>
+<th>S.No</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Event Type</th>
+<th>Booking Date</th>
+<th>Message</th>
+<th>Created At</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+`;
+
+
+
+bookings.forEach((b,index)=>{
+
+const bookingId=b._id || b.id;
+
+let createdAt="-";
+
+if(b.createdAt){
+
+const d=new Date(b.createdAt);
+const istTime = new Date(d.getTime() + (5.5 * 60 * 60 * 1000));
+
+createdAt=d.toLocaleString("en-IN",{
+year:"numeric",
+month:"2-digit",
+day:"2-digit",
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit",
+hour12:true
+});
+
+}
+
+
+
+tableHTML+=`
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${b.name}</td>
+
+<td>${b.phone || "N/A"}</td>
+
+<td>${b.eventType || "N/A"}</td>
+
+<td>${b.date ? new Date(b.date).toLocaleDateString("en-IN") : "N/A"}</td>
+
+<td>${b.message || "-"}</td>
+
+<td>${createdAt}</td>
+
+<td>
+<button class="edit-btn" onclick="editBooking('${bookingId}')">✏️</button>
+</td>
+
+<td>
+<button class="delete-btn" onclick="deleteBooking('${bookingId}')">🗑️</button>
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+tableHTML+=`</tbody></table>`;
+
+container.innerHTML=tableHTML;
+
+}
+catch(err){
+
+console.error(err);
+
+document.getElementById("bookingContainer").innerHTML=
+`<p style="color:red;">Error loading bookings</p>`;
+
+}
+
+}
+
+
+
+// ========================
+// Delete Booking
+// ========================
+
+async function deleteBooking(id){
+
+if(!id){
+alert("Invalid booking id");
+return;
+}
+
+if(!confirm("Delete this booking?")) return;
+
+try{
+
+const res=await fetch(`${API_URL}/${id}`,{
+method:"DELETE"
+});
+
+if(res.ok){
+
+alert("Booking deleted successfully");
+loadBookings();
+
+}
+else{
+
+alert("Failed to delete booking");
+
+}
+
+}
+catch{
+
+alert("Error deleting booking");
+
+}
+
+}
+
+
+
+// ========================
+// Edit Booking
+// ========================
+
+function editBooking(id){
+
+if(!id){
+alert("Invalid booking id");
+return;
+}
+
+fetch(`${API_URL}/${id}`)
+.then(res=>res.json())
+.then(data=>{
+
+localStorage.setItem("editBooking",JSON.stringify(data));
+window.location.href="Updateform.html";
+
+})
+.catch(()=>{
+
+alert("Error loading booking");
+
+});
+
+}
+
+
+
+// ========================
+// Search
+// ========================
+
+function setupSearch(){
+
+const input=document.getElementById("searchInput");
+
+if(!input) return;
+
+input.addEventListener("input",function(){
+
+const value=this.value.toLowerCase();
+
+const rows=document.querySelectorAll("tbody tr");
+
+rows.forEach(row=>{
+
+const text=row.innerText.toLowerCase();
+
+row.style.display=text.includes(value) ? "" : "none";
+
+});
+
+});
+
+}
+
+
+
+// ========================
+// Init
+// ========================
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+loadBookings();
+setupSearch();
+
+});
+
 </script>
+
 </body>
 </html>
