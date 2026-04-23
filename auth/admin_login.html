@@ -108,7 +108,7 @@
         const expiry = localStorage.getItem("tokenExpiry");
 
         if (token && expiry && Date.now() < parseInt(expiry)) {
-            window.location.href = "../pages/index.html";
+            window.location.href = "../index.html";
         }
 
         /////////////////////////////
@@ -169,7 +169,7 @@
                         localStorage.setItem("adminToken", token);
                         localStorage.setItem("tokenExpiry", expiryTime);
 
-                        window.location.href = "../pages/index.html";
+                        window.location.href = "../index.html";
 
                     } else {
 

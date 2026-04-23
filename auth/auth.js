@@ -21,7 +21,7 @@ function loginAdmin(event) {
     localStorage.setItem("adminToken", token);
 
     alert("✅ Login successful!");
-    window.location.href = "../pages/index.html"; // Admin dashboard page
+    window.location.href = "index.html"; // Admin dashboard page
   } else {
     alert("❌ Invalid email or password!");
   }
