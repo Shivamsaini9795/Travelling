@@ -135,7 +135,7 @@ async function editBooking(id) {
     if (!res.ok) throw new Error("Failed to fetch booking details");
     const data = await res.json();
     localStorage.setItem("editBooking", JSON.stringify(data));
-    window.location.href = "Updateform.html";
+    window.location.href = "../pages/Updateform.html";
   } catch (err) {
     console.error(err);
     alert("❌ Error fetching booking details!");

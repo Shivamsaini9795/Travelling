@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+    <title>Admin Dashboard - Booking Details</title>
+
+    <style>
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .booking-table th {
+            background: #f5f5f5;
+        }
+
+        .booking-id {
+            color: #0a66c2;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 500px;
+            max-height: 80vh;
+            overflow: auto;
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo-name">
+            <div class="logo-image">
+                <img src="../assets/logo.jpg">
+            </div>
+            <span class="logo_name">Shivam Admin</span>
+        </div>
+
+        <div class="menu-items">
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">
+                        <i class="uil uil-estate"></i>
+                        <span class="link-name">Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="booking.html" class="active">
+                        <i class="uil uil-calendar-alt"></i>
+                        <span class="link-name">Booking Details</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="cont.html">
+                        <i class="uil uil-comments"></i>
+                        <span class="link-name">Contact Messages</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="log.html">
+                        <i class="uil uil-users-alt"></i>
+                        <span class="link-name">Users</span>
+                    </a>
+                </li>
+
+            </ul>
+
+            <ul class="logout-mode">
+
+                <li>
+                    <a href="#" onclick="logout()">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <div class="top">
+
+            <i class="uil uil-bars sidebar-toggle"></i>
+
+            <div class="search-box">
+                <i class="uil uil-search"></i>
+                <input type="text" id="searchInput" placeholder="Search bookings...">
+            </div>
+
+            <img src="../assets/profile.jpg">
+
+        </div>
+
+        <div class="dash-content">
+
+            <div class="activity">
+
+                <div class="title">
+                    <i class="uil uil-calendar-alt"></i>
+                    <span class="text">Booking Details</span>
+                </div>
+
+                <div class="activity-data" id="bookingContainer">
+                    <p style="color:gray">Loading bookings...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="modal" id="bookingModal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">✖</span>
+
+            <h3>Booking Details</h3>
+
+            <div id="bookingDetails"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL = "https://flower-yzko.onrender.com/api/bookings";
+
+        function logout() {
+
+            localStorage.removeItem("adminToken");
+
+            alert("Logged out successfully");
+
+            window.location.href = "admin_login.html";
+
+        }
+
+        async function loadBookings() {
+
+            try {
+
+                const res = await fetch(API_URL);
+
+                const bookings = await res.json();
+
+                const container = document.getElementById("bookingContainer");
+
+                container.innerHTML = "";
+
+                if (!bookings || bookings.length === 0) {
+
+                    container.innerHTML = `<p style="color:gray;">No bookings found</p>`;
+                    return;
+
+                }
+
+                let tableHTML = `
+
+<table class="booking-table">
+
+<thead>
+
+<tr>
+
+<th>S.No</th>
+<th>Booking ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Created</th>
+<th>Edit</th>
+<th>Delete</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+`;
+
+                bookings.forEach((b, index) => {
+
+                    let created = "-";
+
+                    if (b.createdAt) {
+
+                        created = new Date(b.createdAt).toLocaleString("en-IN");
+
+                    }
+
+                    const bookingId = b._id || b.id;
+
+                    tableHTML += `
+
+<tr>
+
+<td>${index + 1}</td>
+
+<td class="booking-id" onclick="viewBooking('${bookingId}')">
+
+${b.bookingId || bookingId}
+
+</td>
+
+<td>${b.name || "-"}</td>
+
+<td>${b.phone || "-"}</td>
+
+<td>${b.status || "-"}</td>
+
+<td>${b.createdAt}</td>
+
+<td>
+<button onclick="editBooking('${bookingId}')">✏️</button>
+</td>
+
+<td>
+<button onclick="deleteBooking('${bookingId}')">🗑️</button>
+</td>
+
+</tr>
+
+`;
+
+                });
+
+                tableHTML += `</tbody></table>`;
+
+                container.innerHTML = tableHTML;
+
+            }
+
+            catch (err) {
+
+                console.error(err);
+
+                document.getElementById("bookingContainer").innerHTML = `<p style="color:red;">Error loading bookings</p>`;
+
+            }
+
+        }
+
+        async function viewBooking(id) {
+
+            try {
+
+                const res = await fetch(`${API_URL}/${id}`);
+
+                const b = await res.json();
+
+                let created = "-";
+
+                if (b.createdAt) {
+
+                    created = new Date(b.createdAt).toLocaleString("en-IN");
+
+                }
+
+                const html = `
+
+<p><b>Booking ID:</b> ${b.bookingId}</p>
+<p><b>Name:</b> ${b.name}</p>
+<p><b>Email:</b> ${b.email}</p>
+<p><b>Phone:</b> ${b.phone}</p>
+
+<hr>
+
+<p><b>Service:</b> ${b.services}</p>
+<p><b>Design:</b> ${b.designs}</p>
+
+<hr>
+
+<p><b>Event Date:</b> ${b.eventDate}</p>
+<p><b>Slot:</b> ${b.slot}</p>
+<p><b>Location:</b> ${b.location}</p>
+
+<hr>
+
+<p><b>Total Price:</b> ₹${b.totalPrice}</p>
+<p><b>Advance Paid:</b> ₹${b.advanceAmount}</p>
+<p><b>Remaining:</b> ₹${b.remainingAmount}</p>
+
+<hr>
+
+<p><b>Payment Status:</b> ${b.paymentStatus}</p>
+<p><b>Status:</b> ${b.status}</p>
+
+<hr>
+
+<p><b>Message:</b> ${b.message}</p>
+
+<p><b>Created:</b> ${b.createdAt}</p>
+
+`;
+
+                document.getElementById("bookingDetails").innerHTML = html;
+
+                document.getElementById("bookingModal").style.display = "flex";
+
+            }
+
+            catch {
+
+                alert("Error loading booking");
+
+            }
+
+        }
+
+        function closeModal() {
+
+            document.getElementById("bookingModal").style.display = "none";
+
+        }
+
+        async function deleteBooking(id) {
+
+            if (!confirm("Delete this booking?")) return;
+
+            try {
+
+                const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+
+                if (res.ok) {
+
+                    alert("Booking deleted");
+
+                    loadBookings();
+
+                }
+
+                else {
+
+                    alert("Delete failed");
+
+                }
+
+            }
+
+            catch {
+
+                alert("Error deleting booking");
+
+            }
+
+        }
+
+        function editBooking(id) {
+
+            fetch(`${API_URL}/${id}`)
+
+                .then(res => res.json())
+
+                .then(data => {
+
+                    localStorage.setItem("editBooking", JSON.stringify(data));
+
+                    window.location.href = "Updateform.html";
+
+                });
+
+        }
+
+        function setupSearch() {
+
+            const input = document.getElementById("searchInput");
+
+            input.addEventListener("input", function () {
+
+                const value = this.value.toLowerCase();
+
+                const rows = document.querySelectorAll("tbody tr");
+
+                rows.forEach(row => {
+
+                    row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+
+                });
+
+            });
+
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            loadBookings();
+
+            setupSearch();
+
+        });
+        // Sidebar Toggle Fix
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sidebar = document.querySelector("nav");
+    const toggle = document.querySelector(".sidebar-toggle");
+
+    if (toggle && sidebar) {
+
+        toggle.addEventListener("click", () => {
+            sidebar.classList.toggle("close");
+        });
+
+    }
+
+});
+
+    </script>
+
+</body>
+
+</html>

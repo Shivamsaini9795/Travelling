@@ -21,7 +21,7 @@ function loginAdmin(event) {
     localStorage.setItem("adminToken", token);
 
     alert("✅ Login successful!");
-    window.location.href = "index.html"; // Admin dashboard page
+    window.location.href = "../pages/index.html"; // Admin dashboard page
   } else {
     alert("❌ Invalid email or password!");
   }
@@ -31,7 +31,7 @@ function loginAdmin(event) {
 function logout() {
   localStorage.removeItem("adminToken");
   alert("You have been logged out!");
-  window.location.href = "admin_login.html";
+  window.location.href = "../auth/admin_login.html";
 }
 
 // 🔹 Token verification (auto run for all admin pages except login)
@@ -39,7 +39,7 @@ function checkAuth() {
   const token = localStorage.getItem("adminToken");
   if (!token) {
     alert("Access Denied! Please login first.");
-    window.location.href = "admin_login.html";
+    window.location.href = "../auth/admin_login.html";
   }
 }
 

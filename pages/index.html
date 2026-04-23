@@ -7,7 +7,7 @@
   <title>Admin Dashboard Panel</title>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
 
@@ -18,7 +18,7 @@
   <nav>
     <div class="logo-name">
       <div class="logo-image">
-        <img src="logo.jpg" alt="logo">
+        <img src="../assets/logo.jpg" alt="logo">
       </div>
       <span class="logo_name">Shivam</span>
     </div>
@@ -28,7 +28,7 @@
         <li><a href="index.html" class="active"><i class="uil uil-estate"></i><span class="link-name">Dashboard</span></a></li>
         <li><a href="cont.html"><i class="uil uil-files-landscapes"></i><span class="link-name">Contact Details</span></a></li>
         <li><a href="booking.html"><i class="uil uil-chart"></i><span class="link-name">Booking Details</span></a></li>
-        <li><a href="log.html"><i class="uil uil-thumbs-up"></i><span class="link-name">Login Details</span></a></li>
+        <li><a href="log.html"><i class="uil uil-thumbs-up"></i><span class="link-name">Register Details</span></a></li>
       </ul>
       
       <ul class="logout-mode">
@@ -53,7 +53,7 @@
         <i class="uil uil-search"></i>
         <input type="text" placeholder="Search here...">
       </div>
-      <img src="profile.jpg" alt="Admin Profile">
+      <img src="../assets/profile.jpg" alt="Admin Profile">
     </div>
 
     <div class="dash-content">
@@ -76,7 +76,7 @@
           </div>
           <div class="box box3">
             <i class="uil uil-share"></i>
-            <span class="text">Weekly Logins</span>
+            <span class="text">Weekly Register</span>
             <span class="number">10,120</span>
           </div>
         </div>
@@ -96,7 +96,7 @@
             <a href="booking.html"><span class="data-title" id="zim">Booking Details</span></a>
           </div>
           <div class="data joined">
-            <a href="log.html"><span class="data-title" id="zim">Login Details</span></a>
+            <a href="log.html"><span class="data-title" id="zim">Register Details</span></a>
           </div>
         </div>
       </div>
@@ -104,8 +104,8 @@
   </section>
 
   <!-- ======= Scripts ======= -->
-  <script src="script.js"></script>
-  <script src="auth.js"></script>
+  <script src="../Js/script.js"></script>
+  <script src="../auth/auth.js"></script>
 
   <script>
     // ✅ Check authentication (auth.js se)
@@ -125,7 +125,7 @@
     alert("Session expired! Please login again.");
     localStorage.removeItem("adminToken");
     localStorage.removeItem("tokenExpiry");
-    window.location.href = "admin_login.html";
+    window.location.href = "../auth/admin_login.html";
   }
 </script>
 
