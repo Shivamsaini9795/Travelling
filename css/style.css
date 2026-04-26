@@ -483,6 +483,16 @@ body.dark tr:hover {
   color: red;
 }
 
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#notification-wrapper {
+  margin-right: 15px;
+}
+
 /* ===== Responsive ===== */
 
 /* 💻 Laptop & Tablet View */
